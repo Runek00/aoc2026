@@ -1,5 +1,6 @@
-use std::collections::HashMap;
 use std::fs;
+
+use crate::tools::freq_map;
 
 pub fn result_a() {
     a();
@@ -13,28 +14,20 @@ fn a() {
     let input = fs::read_to_string("src/inputs/day1").expect("Can't read the file");
 
     let arr = input.split("\n");
-    let arr2 = arr
+    let arr2: Vec<_> = arr
         .filter(|s| !s.is_empty())
-        .map(|s| s.parse::<u32>().unwrap());
+        .map(|s| s.parse::<usize>().unwrap())
+        .collect();
 
-    let mut freq: HashMap<u32, u32> = HashMap::new();
+    let freq = freq_map(arr2);
 
-    arr2.for_each(|n| {
-        if freq.contains_key(&n) {
-            let v = freq.get(&n).unwrap() + 1;
-            freq.insert(n, v);
-        } else {
-            freq.insert(n, 1);
-        }
-    });
+    let mut a: usize = 0;
+    let mut b: usize = 0;
+    let mut c: usize = 0;
 
-    let mut a: u32 = 0;
-    let mut b: u32 = 0;
-    let mut c: u32 = 0;
-
-    let mut x: u32 = 0;
-    let mut y: u32 = 0;
-    let mut z: u32 = 0;
+    let mut x: usize = 0;
+    let mut y: usize = 0;
+    let mut z: usize = 0;
 
     freq.iter().for_each(|(k, v)| {
         let mut nk = *k;
@@ -82,28 +75,20 @@ fn b() {
     let input = fs::read_to_string("src/inputs/day1").expect("Can't read the file");
 
     let arr = input.split("\n");
-    let arr2 = arr
+    let arr2: Vec<_> = arr
         .filter(|s| !s.is_empty())
-        .map(|s| s.parse::<u32>().unwrap());
+        .map(|s| s.parse::<usize>().unwrap())
+        .collect();
 
-    let mut freq: HashMap<u32, u32> = HashMap::new();
+    let freq = freq_map(arr2);
 
-    arr2.for_each(|n| {
-        if freq.contains_key(&n) {
-            let v = freq.get(&n).unwrap() + 1;
-            freq.insert(n, v);
-        } else {
-            freq.insert(n, 1);
-        }
-    });
+    let mut a: usize = 0;
+    let mut b: usize = 0;
+    let mut c: usize = 0;
 
-    let mut a: u32 = 0;
-    let mut b: u32 = 0;
-    let mut c: u32 = 0;
-
-    let mut x: u32 = 112105312;
-    let mut y: u32 = 112105312;
-    let mut z: u32 = 112105312;
+    let mut x: usize = 112105312;
+    let mut y: usize = 112105312;
+    let mut z: usize = 112105312;
 
     freq.iter().for_each(|(k, v)| {
         let mut nk = *k;
