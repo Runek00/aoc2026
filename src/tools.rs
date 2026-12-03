@@ -17,3 +17,15 @@ where
     }
     freq_map
 }
+
+pub fn read_tab(input: String) -> Vec<Vec<char>> {
+    let lines: Vec<_> = input
+        .split('\n')
+        .filter(|l| l.len() > 0)
+        .map(|l| {
+            let line: Vec<_> = l.chars().collect();
+            return line;
+        })
+        .collect();
+    return lines;
+}
