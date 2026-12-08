@@ -4,6 +4,7 @@ mod day3;
 mod day4;
 mod day5;
 mod day6;
+mod day7;
 mod tools;
 use crate::day1::result_a as result1a;
 use crate::day1::result_b as result1b;
@@ -17,6 +18,8 @@ use crate::day5::result_a as result5a;
 use crate::day5::result_b as result5b;
 use crate::day6::result_a as result6a;
 use crate::day6::result_b as result6b;
+use crate::day7::result_a as result7a;
+use crate::day7::result_b as result7b;
 fn main() {
     result1a();
     result1b();
@@ -30,4 +33,6 @@ fn main() {
     result5b();
     result6a();
     result6b();
+    result7a();
+    result7b();
 }
