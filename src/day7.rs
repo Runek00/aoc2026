@@ -38,7 +38,7 @@ fn read_coords(
     visited: &mut HashSet<String>,
 ) -> [i32; 2] {
     if coordinates.contains_key(&start) {
-        println!("just had the coords for {}", start);
+        //println!("just had the coords for {}", start);
         return *coordinates.get(&start).unwrap();
     }
     if visited.contains(&start) {
@@ -46,7 +46,7 @@ fn read_coords(
     }
     visited.insert(start.to_owned());
 
-    println!("start: {}", start);
+    //println!("start: {}", start);
 
     references
         .get(&start)
@@ -59,13 +59,13 @@ fn read_coords(
             }
         });
 
-    println!("found references for: {}", start);
+    //println!("found references for: {}", start);
     visited.remove(&start);
     return execute(instructions.get(&start).unwrap(), coordinates);
 }
 
 fn execute(instruction: &String, coordinates: &HashMap<String, [i32; 2]>) -> [i32; 2] {
-    println!("{}", instruction);
+    //println!("{}", instruction);
     if instruction.contains("at ") {
         let coords = instruction.split("at ").collect::<Vec<_>>()[1];
         let co: Vec<_> = coords.split(",").collect();
@@ -122,7 +122,7 @@ fn execute(instruction: &String, coordinates: &HashMap<String, [i32; 2]>) -> [i3
         let delta = [points[1][0] - points[0][0], points[1][1] - points[0][1]];
         return [(points[1][0] + delta[0]), (points[1][1] + delta[1])];
     }
-    println!("{}", instruction);
+    //println!("{}", instruction);
     panic!("Instructions unclear")
 }
 
@@ -150,7 +150,7 @@ fn parse_input(
             ref_set.insert(r.to_string());
         });
         if left == "FKPF" {
-            println!("left: {}, instruction: {}", left, instruction);
+            //println!("left: {}, instruction: {}", left, instruction);
         }
         instructions.insert(left.clone(), instruction.clone());
         references.insert(left.clone(), ref_set);
@@ -186,7 +186,7 @@ fn b() -> [i32; 2] {
     //while coordinates.get("X").is_none() {
     for _ in 0..8 {
         for i in 0..rows.len() {
-            println!("i: {}", i);
+            //println!("i: {}", i);
             let unknown: Vec<_> = references
                 .get(i)
                 .unwrap()
@@ -204,7 +204,7 @@ fn b() -> [i32; 2] {
                     rs.push_str(r);
                     rs.push_str(", ");
                 });
-                println!("references: {}", rs);
+                //println!("references: {}", rs);
             }
             if unknown.len() == 1 {
                 let coords = get_coordinates(rows[i], &coordinates, references[i].clone());
@@ -212,15 +212,15 @@ fn b() -> [i32; 2] {
                 if *unknown[0] == "X".to_string() {
                     break;
                 }
-                println!("I know {} now!", unknown[0]);
+                //println!("I know {} now!", unknown[0]);
             }
         }
-        println!(
+        /*println!(
             "found {} coordinates (out of {}) in {} loops",
             coordinates.len(),
             rows.len(),
             j
-        );
+        );*/
         j += 1;
     }
 
@@ -329,20 +329,20 @@ fn parse_inv(
                 let inst = "after ".to_string() + other + " and " + left.as_str();
                 instructions.insert(fr.clone(), inst.clone());
                 if fr == "FKPF" {
-                    println!(
+                    /*println!(
                         "left: {}, instruction: {}, other: {}, inst: {}",
                         left, instruction, fr, inst
-                    );
+                    );*/
                 }
             } else if found_references.len() == 1 {
                 let inst = instruction
                     .replace("from", "to")
                     .replace(found_references.iter().last().unwrap(), left.as_str());
                 if fr == "FKPF" {
-                    println!(
+                    /*println!(
                         "left: {}, instruction: {}, other: {}, inst: {}",
                         left, instruction, fr, inst
-                    );
+                    );*/
                 }
                 instructions.insert(found_references.iter().last().unwrap().clone(), inst);
             }
