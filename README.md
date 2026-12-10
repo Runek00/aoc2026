@@ -6,4 +6,4 @@ day 5: It's is getting in the way a little
 day 6: There are worse things than Rust in this task
 day 7: I still don't know what I get from Rust, but I can live with it
 day 8: I'm too tired. I'll do the 2nd parts later
-
+day 9: I should have rewritten my AOC library from previous years :/
