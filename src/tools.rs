@@ -58,7 +58,7 @@ pub fn get_dir(side: &Side) -> Point {
     };
 }
 
-#[derive(Clone)]
+#[derive(Copy, Clone, Eq, Hash, PartialEq)]
 pub struct Point {
     pub r: i32,
     pub c: i32,
